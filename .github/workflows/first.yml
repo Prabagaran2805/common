@@ -5,20 +5,25 @@ on:
   push:
     branches: [ "main" ]
 
-
-
-
 jobs:
   build:
-
-    runs-on: ubuntu-latest 
-
+    runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - uses: ryanwinter/arm-none-eabi-gcc@v2.0.4 
-      with:
-        release: '10.3-2021.10'
+      - uses: actions/checkout@v4
 
-    - name: Check ARM GCC version
-      run: arm-none-eabi-gcc --version
+      - uses: ryanwinter/arm-none-eabi-gcc@v2.0.4
+        with:
+          release: '10.3-2021.10'
+
+      - name: Check ARM GCC version
+        run: arm-none-eabi-gcc --version
+
+      - name: Install Waf
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 
+          curl -o waf https://waf.io/waf-2.0.27
+
+      - name: Check Waf version
+        run: python waf --version
