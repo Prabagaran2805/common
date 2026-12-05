@@ -27,3 +27,5 @@ jobs:
 
       - name: Check Waf version
         run: python waf --version
+      - name: run waf 
+        run: python waf configure build 
