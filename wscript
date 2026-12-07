@@ -1,6 +1,6 @@
 
 def options(opt):
-    pass
+    opt.load('compiler_c')
 
 def configure(conf):
     print(conf.env.CC)
